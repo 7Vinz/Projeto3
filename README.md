@@ -1,5 +1,3 @@
-Link do Vídeo: https://youtu.be/8FiqHErIbQM
-
 # 🐾 Clínica Veterinária — Projeto de Estrutura de Dados
 
 Este é o meu projeto da disciplina de **Estrutura de Dados**. Ele simula o dia a dia de uma
@@ -17,13 +15,59 @@ python main.py
 
 Só precisa do Python 3. O `main.py` faz uma simulação completa e mostra tudo no terminal.
 
-## Arquivos
+## Organização do projeto
 
-| Arquivo | O que tem |
-|---------|-----------|
-| `estruturas.py` | `No`, `Lista` e `Fila` (estruturas genéricas, não sabem nada de clínica) |
-| `clinica.py` | As regras da clínica: tutores, espera, diagnóstico, estoque, prontuário, pagamento e consumo |
-| `main.py` | A simulação do atendimento |
+```
+clinica_veterinaria/
+├── main.py                  # simulação do dia na clínica (ponto de entrada)
+├── README.md
+│
+├── estruturas/              # estruturas de dados genéricas (não sabem nada de clínica)
+│   ├── __init__.py          # permite: from estruturas import Lista, Fila
+│   ├── no.py                # No: guarda um dado e aponta para o próximo
+│   ├── lista.py             # Lista encadeada
+│   └── fila.py              # Fila (FIFO)
+│
+└── clinica/                 # regras de negócio da clínica
+    ├── __init__.py          # permite: from clinica import Clinica
+    ├── tutores.py           # Animal, Tutor, CadastroTutores
+    ├── espera.py            # Chegada, SalaDeEspera (duas filas)
+    ├── arvore.py            # NoSistema (árvore N-ária) e criar_arvore()
+    ├── estoque.py           # Lote, Produto, Perda, Estoque
+    ├── prontuario.py        # MedicamentoAplicado, Procedimento, Prontuario
+    ├── financeiro.py        # Pagamento, Consumo
+    └── clinica.py           # Clinica: junta tudo e coordena o fluxo
+```
+
+### O que cada pasta/arquivo faz
+
+| Pasta / arquivo | Responsabilidade |
+|-----------------|------------------|
+| `main.py` | Cria a `Clinica`, cadastra dados e simula o atendimento, imprimindo no terminal |
+| `estruturas/` | Lista, Fila e No feitos do zero. Pode ser reaproveitada em qualquer outro projeto |
+| `clinica/tutores.py` | Cadastro de tutores e seus animais (Lista + Lista) |
+| `clinica/espera.py` | Sala de espera com prioridade para emergência (Fila + Fila) |
+| `clinica/arvore.py` | Árvore de sistemas do corpo do animal (Saudável/Alterado), usada no diagnóstico |
+| `clinica/estoque.py` | Produtos, lotes, validade, perdas e alertas de estoque mínimo (Lista + Fila) |
+| `clinica/prontuario.py` | Ficha do atendimento: medicamentos, procedimentos, árvore e alta |
+| `clinica/financeiro.py` | Registros de dinheiro: `Pagamento` (o que o tutor pagou) e `Consumo` (o que saiu do estoque) |
+| `clinica/clinica.py` | Orquestra o fluxo: chegada, chamada, alta, fechamento e conferência |
+
+### Quem depende de quem
+
+```
+main.py
+   └── clinica/clinica.py  (Clinica)
+          ├── tutores.py ──────┐
+          ├── espera.py  ──────┤
+          ├── estoque.py ──────┼──> estruturas/ (Lista, Fila)
+          ├── prontuario.py ───┤        ^
+          │      └── arvore.py ┘        |
+          └── financeiro.py             |   (não depende de nada da clínica)
+```
+
+As setas só vão em **uma direção**: `estruturas` não conhece a clínica, e os módulos
+da clínica não conhecem uns aos outros (só `clinica.py` conhece todos, e `prontuario.py` usa `arvore.py`).
 
 ## Estruturas
 
