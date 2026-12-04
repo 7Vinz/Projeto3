@@ -1,3 +1,5 @@
+Link do Vídeo: https://youtu.be/8FiqHErIbQM
+
 # 🐾 Clínica Veterinária — Projeto de Estrutura de Dados
 
 Este é o meu projeto da disciplina de **Estrutura de Dados**. Ele simula o dia a dia de uma
